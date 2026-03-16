@@ -1,0 +1,11 @@
+streamlit
+pyserial
+opencv-python
+pandas
+numpy
+plotly
+reportlab
+deepface
+tf-keras
+matplotlib
+kaleido

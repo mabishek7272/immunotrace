@@ -1,0 +1,101 @@
+Patient_ID,Age,Gender,Weight_kg,Height_cm,BMI,Skin_Tone,Smoker,Alcohol_Consumption,Physical_Activity,Medication,Systolic_BP,Diastolic_BP,Heart_Age,ASCVD_Risk,Hemoglobin_A1c,Hemoglobin,Pulse_Rate,Oxygen_Saturation,Respiration_Rate,Stress_Level,Wellness_Index
+P001,25,Male,75,178,23.7,Light,No,Social,Yes (Gym),No,118,75,25,2,5.1,15.2,62,99,14,2,9
+P002,54,Male,92,175,30.0,Medium,Yes,Frequent,No,Yes (BP Meds),145,95,62,15,7.8,13.5,78,96,18,8,4
+P003,34,Female,58,162,22.1,Dark,No,No,Yes (Sport),No,108,70,34,3,4.8,12.8,58,99,15,1,9
+P004,72,Male,80,172,27.0,Light,Former,Occasional,No,Yes (Multiple),138,88,76,22,6.5,13.0,70,95,19,7,4
+P005,29,Female,62,165,22.8,Medium,No,No,Yes (Gym),No,115,72,29,2,4.9,13.1,60,99,13,2,8
+P006,45,Male,110,180,33.9,Dark,Yes,Frequent,No,Yes (Diabetes),150,98,55,18,8.2,14.8,85,94,22,9,3
+P007,38,Female,55,160,21.5,Light,No,Social,Yes (Yoga),No,105,68,38,2,4.6,11.9,56,99,12,2,9
+P008,60,Male,85,174,28.1,Medium,Yes,Daily,No,Yes (Cholesterol),142,92,65,12,6.9,14.0,76,95,20,7,5
+P009,22,Male,70,180,21.6,Light,No,No,Yes (Athlete),No,110,70,22,1,4.5,16.0,52,99,12,1,10
+P010,58,Female,78,158,31.2,Dark,No,Occasional,No,Yes (Thyroid),135,85,60,9,6.2,12.5,74,96,17,6,5
+P011,31,Male,82,185,23.9,Medium,No,Social,Yes (Gym),No,120,78,31,3,5.0,16.2,65,98,15,3,8
+P012,49,Female,68,163,25.6,Light,Former,No,No,Yes (BP Meds),130,82,52,7,5.9,12.3,72,97,16,5,6
+P013,66,Male,88,176,28.4,Medium,Yes,Occasional,No,Yes (Heart),148,90,70,20,7.1,13.8,80,95,20,8,3
+P014,27,Female,60,167,21.5,Light,No,No,Yes (Runner),No,108,68,27,1,4.7,12.5,54,99,14,1,9
+P015,55,Male,95,178,30.0,Dark,Yes,Frequent,No,Yes (Diabetes),152,96,60,16,8.0,14.5,82,94,21,9,3
+P016,42,Female,65,160,25.4,Medium,No,Social,No,No,122,80,45,5,5.3,12.9,68,98,15,4,7
+P017,36,Male,78,182,23.5,Light,No,No,Yes (Cycling),No,115,75,36,2,4.8,15.5,58,99,14,2,9
+P018,64,Female,72,156,29.6,Medium,No,Occasional,No,Yes (Arthritis),138,84,66,10,6.4,12.0,76,96,18,6,5
+P019,52,Male,90,175,29.4,Dark,Yes,Daily,No,Yes (BP Meds),148,94,58,14,7.4,14.2,79,95,19,8,4
+P020,23,Female,56,164,20.8,Light,No,No,Yes (Dance),No,102,65,23,1,4.6,12.2,60,99,13,1,10
+P021,33,Male,88,179,27.5,Medium,No,Occasional,No,No,128,82,35,4,5.4,15.8,70,98,16,4,7
+P022,48,Female,75,161,28.9,Light,Former,Occasional,No,Yes (Cholesterol),132,86,50,8,5.8,12.6,74,97,17,6,5
+P023,29,Male,72,183,21.5,Dark,No,No,Yes (Gym),No,112,72,29,2,4.7,15.4,56,99,13,2,9
+P024,70,Female,68,154,28.7,Medium,No,No,No,Yes (Osteoporosis),140,82,72,11,6.1,11.8,72,96,18,6,5
+P025,41,Male,100,176,32.3,Light,Yes,Frequent,No,Yes (BP),145,92,48,13,7.2,14.1,78,95,20,8,3
+P026,37,Female,58,159,23.0,Dark,No,Social,Yes (Swimming),No,106,68,37,2,4.5,11.8,55,99,12,2,9
+P027,61,Male,82,172,27.7,Medium,Yes,Occasional,No,Yes (Diabetes),142,88,65,15,7.0,13.6,77,95,19,7,4
+P028,26,Female,62,168,22.0,Light,No,No,Yes (Sport),No,105,66,26,1,4.5,12.4,58,99,14,1,9
+P029,56,Male,95,174,31.4,Dark,Former,Daily,No,Yes (Heart),150,95,62,17,7.9,14.6,84,94,22,9,3
+P030,32,Female,60,162,22.9,Medium,No,No,Yes (Gym),No,110,70,32,2,4.8,12.7,60,99,14,2,9
+P031,44,Male,85,180,26.2,Light,No,Social,Yes (Jogging),No,118,76,44,4,5.2,15.0,62,98,15,3,8
+P032,68,Female,70,155,29.1,Medium,No,Occasional,No,Yes (BP Meds),136,84,70,12,6.3,11.9,73,96,17,6,5
+P033,39,Male,92,177,29.4,Dark,Yes,Frequent,No,No,138,90,45,10,6.5,14.8,76,95,18,7,4
+P034,24,Female,54,160,21.1,Light,No,No,Yes (Athlete),No,100,62,24,1,4.4,12.0,50,99,12,1,10
+P035,59,Male,98,175,32.0,Medium,Yes,Daily,No,Yes (Diabetes),155,98,65,19,8.3,15.0,86,94,23,9,2
+P036,35,Female,66,165,24.2,Light,No,Social,Yes (Yoga),No,112,72,35,2,4.7,12.5,58,99,14,2,9
+P037,47,Male,82,178,25.9,Dark,No,Occasional,No,No,125,80,48,6,5.6,14.9,68,98,16,4,7
+P038,63,Female,75,157,30.4,Medium,No,No,No,Yes (Thyroid),134,82,64,9,6.0,12.2,71,96,16,5,6
+P039,28,Male,74,185,21.6,Light,No,No,Yes (Gym),No,115,70,28,2,4.6,15.6,55,99,13,2,9
+P040,53,Female,80,160,31.3,Dark,Former,Occasional,No,Yes (BP),136,88,55,10,6.2,12.8,75,96,18,6,5
+P041,40,Male,90,181,27.5,Medium,No,Social,Yes (Cycling),No,122,78,40,4,5.3,15.3,64,98,15,3,8
+P042,67,Female,65,152,28.1,Light,No,Occasional,No,Yes (Cholesterol),132,80,68,11,6.2,11.6,70,96,17,6,5
+P043,51,Male,105,173,35.1,Dark,Yes,Frequent,No,Yes (Sleep Apnea),158,100,58,20,8.5,14.9,88,94,24,10,2
+P044,30,Female,58,163,21.8,Medium,No,No,Yes (Running),No,105,65,30,1,4.6,12.3,52,99,13,1,10
+P045,46,Male,88,176,28.4,Light,Yes,Social,No,No,132,85,50,8,6.0,14.2,72,97,17,6,5
+P046,34,Female,62,166,22.5,Dark,No,No,Yes (Gym),No,108,68,34,2,4.7,12.6,56,99,13,2,9
+P047,62,Male,80,170,27.7,Medium,Former,Occasional,No,Yes (BP),140,86,66,12,6.6,13.5,74,96,18,6,5
+P048,25,Female,55,159,21.8,Light,No,No,Yes (Dance),No,102,64,25,1,4.5,11.9,54,99,12,1,10
+P049,57,Male,96,174,31.7,Dark,Yes,Daily,No,Yes (Heart),152,96,62,18,7.9,14.4,82,94,21,9,3
+P050,38,Female,70,164,26.0,Medium,No,Social,No,No,120,78,40,4,5.2,12.8,66,98,15,4,7
+P051,43,Male,84,182,25.4,Light,No,Occasional,Yes (Tennis),No,118,76,43,3,5.0,15.1,60,99,14,3,8
+P052,69,Female,72,153,30.8,Medium,No,No,No,Yes (BP & Diabetes),142,88,72,14,7.0,12.1,76,95,19,7,4
+P053,27,Male,76,184,22.4,Dark,No,No,Yes (Gym),No,112,70,27,2,4.6,15.7,56,99,13,2,9
+P054,55,Female,82,158,32.9,Light,No,Occasional,No,Yes (Cholesterol),138,86,58,10,6.1,12.7,74,96,17,6,5
+P055,32,Male,102,175,33.3,Medium,Yes,Frequent,No,No,145,92,40,9,6.8,15.8,80,95,20,8,3
+P056,45,Female,60,160,23.4,Dark,No,No,Yes (Yoga),No,110,70,45,3,4.8,12.4,58,99,14,2,9
+P057,65,Male,86,168,30.5,Light,Former,Occasional,No,Yes (Arthritis),138,85,68,13,6.7,13.2,72,96,18,6,5
+P058,23,Female,58,167,20.8,Medium,No,No,Yes (Runner),No,100,62,23,1,4.4,12.2,50,99,12,1,10
+P059,50,Male,92,177,29.4,Dark,Yes,Frequent,No,Yes (BP),148,94,55,14,7.3,14.3,78,95,19,8,4
+P060,36,Female,64,161,24.7,Light,No,Social,Yes (Swimming),No,108,68,36,2,4.7,12.5,56,99,13,2,9
+P061,41,Male,78,180,24.1,Medium,No,No,Yes (Cycling),No,115,72,41,3,4.9,15.4,58,99,14,2,9
+P062,71,Female,68,152,29.4,Dark,No,Occasional,No,Yes (Heart),136,82,72,13,6.4,11.7,72,96,18,6,5
+P063,29,Male,80,178,25.2,Light,No,Social,Yes (Gym),No,118,74,29,2,4.8,15.5,62,99,14,2,9
+P064,58,Female,78,156,32.1,Medium,Former,Occasional,No,Yes (Thyroid),135,84,60,9,6.1,12.6,73,96,17,6,5
+P065,33,Male,86,179,26.9,Dark,No,Frequent,No,No,125,80,35,5,5.5,15.9,70,98,16,4,7
+P066,48,Female,66,158,26.5,Light,No,No,Yes (Walking),No,115,72,48,4,5.1,12.2,62,98,15,3,8
+P067,60,Male,90,170,31.1,Medium,Yes,Daily,No,Yes (Diabetes),150,95,66,17,7.8,14.0,82,94,21,9,3
+P068,26,Female,56,165,20.6,Dark,No,No,Yes (Athlete),No,98,60,26,1,4.4,12.1,48,99,12,1,10
+P069,52,Male,98,174,32.4,Light,Yes,Frequent,No,Yes (BP Meds),155,98,58,18,8.1,14.7,85,94,22,9,3
+P070,39,Female,68,164,25.3,Medium,No,Social,Yes (Gym),No,112,70,39,2,4.8,12.9,60,99,14,2,9
+P071,44,Male,82,176,26.5,Dark,No,Occasional,No,No,120,78,44,5,5.2,14.9,66,98,15,4,7
+P072,67,Female,74,151,32.5,Light,No,No,No,Yes (BP),138,84,69,12,6.3,11.9,74,96,18,6,5
+P073,35,Male,75,181,22.9,Medium,No,No,Yes (Runner),No,110,68,35,2,4.7,15.2,54,99,13,2,9
+P074,56,Female,85,159,33.6,Dark,No,Occasional,No,Yes (Diabetes),142,90,60,12,7.0,12.9,76,95,19,7,4
+P075,31,Male,95,178,30.0,Light,No,Social,No,No,130,82,35,6,5.8,15.6,72,97,17,5,6
+P076,46,Female,62,162,23.6,Medium,No,No,Yes (Yoga),No,108,70,46,3,4.9,12.5,58,99,14,2,9
+P077,63,Male,88,169,30.9,Dark,Former,Daily,No,Yes (Heart),145,90,68,16,7.2,13.7,78,95,20,8,4
+P078,24,Female,60,166,21.8,Light,No,No,Yes (Dance),No,102,65,24,1,4.5,12.3,55,99,13,1,10
+P079,54,Male,100,173,33.4,Medium,Yes,Frequent,No,Yes (Sleep Apnea),152,96,60,16,7.8,14.5,80,94,21,9,3
+P080,37,Female,65,160,25.4,Dark,No,Social,Yes (Swimming),No,110,68,37,2,4.6,12.4,56,99,13,2,9
+P081,42,Male,80,183,23.9,Light,No,Occasional,Yes (Gym),No,115,72,42,3,5.0,15.0,60,99,14,3,8
+P082,70,Female,70,150,31.1,Medium,No,Occasional,No,Yes (Cholesterol),134,80,70,10,6.0,11.6,68,96,17,5,6
+P083,28,Male,78,186,22.5,Dark,No,No,Yes (Sport),No,108,68,28,2,4.6,15.8,54,99,13,2,9
+P084,59,Female,80,155,33.3,Light,No,Occasional,No,Yes (BP Meds),138,86,62,11,6.4,12.8,76,96,18,6,5
+P085,34,Male,90,175,29.4,Medium,Yes,Social,No,No,132,85,38,7,6.0,15.9,74,96,18,6,5
+P086,49,Female,68,161,26.2,Dark,No,No,Yes (Walking),No,115,72,49,4,5.2,12.5,62,98,15,3,8
+P087,66,Male,82,168,29.1,Light,Former,Occasional,No,Yes (Diabetes),142,88,70,15,7.1,13.4,76,95,19,7,4
+P088,25,Female,54,163,20.3,Medium,No,No,Yes (Runner),No,100,62,25,1,4.4,12.0,50,99,12,1,10
+P089,57,Male,96,172,32.4,Dark,Yes,Daily,No,Yes (Heart),155,98,64,19,8.2,14.8,86,94,23,9,2
+P090,40,Female,66,164,24.5,Light,No,Social,Yes (Pilates),No,108,68,40,2,4.7,12.6,56,99,14,2,9
+P091,45,Male,86,180,26.5,Medium,No,Occasional,Yes (Gym),No,118,76,45,4,5.1,15.1,62,99,15,3,8
+P092,72,Female,72,149,32.4,Dark,No,No,No,Yes (Osteoporosis),136,80,72,10,6.1,11.5,70,96,17,5,6
+P093,30,Male,72,184,21.3,Light,No,No,Yes (Athlete),No,105,65,30,1,4.5,15.9,52,99,12,1,10
+P094,55,Female,82,157,33.2,Medium,No,Occasional,No,Yes (Thyroid),140,88,60,11,6.5,12.9,78,96,18,7,4
+P095,38,Male,98,176,31.6,Dark,Yes,Frequent,No,No,145,92,46,11,6.9,16.0,80,95,20,8,3
+P096,27,Female,58,165,21.3,Light,No,No,Yes (Sport),No,102,64,27,1,4.5,12.2,52,99,13,1,10
+P097,62,Male,92,170,31.8,Medium,Yes,Daily,No,Yes (BP Meds),150,95,68,18,7.7,14.1,82,94,21,9,3
+P098,36,Female,64,161,24.7,Dark,No,Social,Yes (Yoga),No,108,68,36,2,4.7,12.4,56,99,13,2,9
+P099,51,Male,88,175,28.7,Light,Former,Occasional,No,Yes (Cholesterol),135,85,55,9,6.0,14.4,72,97,17,6,5
+P100,22,Female,56,164,20.8,Medium,No,No,Yes (Dance),No,98,60,22,1,4.4,12.1,48,99,11,1,10
