@@ -1,13 +1,11 @@
 import streamlit as st
 import os
 import time
-import pandas as pd
 import plotly.graph_objects as go
 from collections import deque
-import cv2
 
 # Import custom modules
-from patient_model import PatientProfile, Vitals, RiskAssessment
+from patient_model import PatientProfile, BloodReport, Vitals, RiskAssessment
 from device import DeviceManager
 from ecg_simulator import Simulator
 from report_engine import ReportEngine
@@ -27,14 +25,22 @@ def load_css(file_path):
             st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
 
 # Initialize Session State
-if "page" not in st.session_state: st.session_state.page = "welcome"
-if "patient_data" not in st.session_state: st.session_state.patient_data = None
-if "vitals_data" not in st.session_state: st.session_state.vitals_data = None
-if "assessment" not in st.session_state: st.session_state.assessment = None
-if "device_mgr" not in st.session_state: st.session_state.device_mgr = DeviceManager()
-if "simulator" not in st.session_state: st.session_state.simulator = Simulator()
-if "scan_started_time" not in st.session_state: st.session_state.scan_started_time = None
-if "report_path" not in st.session_state: st.session_state.report_path = None
+if "page" not in st.session_state:
+    st.session_state.page = "welcome"
+if "patient_data" not in st.session_state:
+    st.session_state.patient_data = None
+if "vitals_data" not in st.session_state:
+    st.session_state.vitals_data = None
+if "assessment" not in st.session_state:
+    st.session_state.assessment = None
+if "device_mgr" not in st.session_state:
+    st.session_state.device_mgr = DeviceManager()
+if "simulator" not in st.session_state:
+    st.session_state.simulator = Simulator()
+if "scan_started_time" not in st.session_state:
+    st.session_state.scan_started_time = None
+if "report_path" not in st.session_state:
+    st.session_state.report_path = None
 
 def navigate_to(page_name):
     st.session_state.page = page_name
@@ -78,16 +84,75 @@ def render_patient_form():
             smoker = st.checkbox("Smoker")
             alcoholic = st.checkbox("Alcoholic")
             medication = st.checkbox("Under serious medication in last 3 months")
-            
+
+        st.write("---")
+        st.subheader("🩸 Blood Report Parameters (Optional)")
+        st.caption("Enter values from your latest lab report. Leave as default if not available.")
+
+        bc1, bc2, bc3 = st.columns(3)
+        with bc1:
+            st.markdown("**Liver Function Tests**")
+            bilirubin_total = st.number_input("Bilirubin Total (mg/dL)", min_value=0.0, max_value=30.0, value=0.8, step=0.1,
+                                              help="Normal: 0.2–1.2 mg/dL")
+            bilirubin_direct = st.number_input("Bilirubin Direct (mg/dL)", min_value=0.0, max_value=20.0, value=0.2, step=0.1,
+                                               help="Normal: 0.0–0.3 mg/dL")
+            sgot = st.number_input("SGOT / AST (U/L)", min_value=0.0, max_value=1000.0, value=25.0, step=1.0,
+                                   help="Normal: 10–40 U/L")
+            sgpt = st.number_input("SGPT / ALT (U/L)", min_value=0.0, max_value=1000.0, value=30.0, step=1.0,
+                                   help="Normal: 7–56 U/L")
+            alkaline_phosphatase = st.number_input("Alkaline Phosphatase (U/L)", min_value=0.0, max_value=2000.0, value=90.0, step=1.0,
+                                                   help="Normal: 44–147 U/L")
+            creatinine = st.number_input("Creatinine (mg/dL)", min_value=0.0, max_value=20.0, value=0.9, step=0.1,
+                                         help="Normal: 0.6–1.2 mg/dL")
+
+        with bc2:
+            st.markdown("**Vitamins & Minerals**")
+            vitamin_b12 = st.number_input("Vitamin B12 (pg/mL)", min_value=0.0, max_value=2000.0, value=400.0, step=1.0,
+                                          help="Normal: 200–900 pg/mL")
+            vitamin_d = st.number_input("Vitamin D (ng/mL)", min_value=0.0, max_value=150.0, value=30.0, step=0.5,
+                                        help="Normal: 20–50 ng/mL")
+            iron = st.number_input("Iron (μg/dL)", min_value=0.0, max_value=500.0, value=100.0, step=1.0,
+                                   help="Normal: 60–170 μg/dL")
+            calcium = st.number_input("Calcium / Ca (mg/dL)", min_value=0.0, max_value=20.0, value=9.5, step=0.1,
+                                      help="Normal: 8.5–10.5 mg/dL")
+
+        with bc3:
+            st.markdown("**Complete Blood Count (CBC)**")
+            hemoglobin = st.number_input("Hemoglobin (g/dL)", min_value=0.0, max_value=25.0, value=14.0, step=0.1,
+                                         help="Normal: Male 13.5–17.5 | Female 12–15.5 g/dL")
+            wbc = st.number_input("WBC (x10³/μL)", min_value=0.0, max_value=100.0, value=7.0, step=0.1,
+                                  help="Normal: 4.5–11.0 x10³/μL")
+            platelets = st.number_input("Platelets (x10³/μL)", min_value=0.0, max_value=2000.0, value=250.0, step=1.0,
+                                        help="Normal: 150–400 x10³/μL")
+            st.markdown("**Thyroid**")
+            tsh = st.number_input("TSH (μIU/mL)", min_value=0.0, max_value=100.0, value=2.0, step=0.1,
+                                  help="Normal: 0.4–4.0 μIU/mL")
+
         submit = st.form_submit_button("Confirm Patient")
         
         if submit:
+            blood_report = BloodReport(
+                bilirubin_total=bilirubin_total,
+                bilirubin_direct=bilirubin_direct,
+                sgot=sgot, sgpt=sgpt,
+                alkaline_phosphatase=alkaline_phosphatase,
+                creatinine=creatinine,
+                vitamin_b12=vitamin_b12,
+                vitamin_d=vitamin_d,
+                iron=iron,
+                calcium=calcium,
+                hemoglobin=hemoglobin,
+                wbc=wbc,
+                platelets=platelets,
+                tsh=tsh
+            )
             st.session_state.patient_profile = PatientProfile(
                 age=age, gender=gender, height=height, weight=weight,
                 blood_group=blood_group, skin_color=skin_color,
                 sport_person=sport_person, sleep_quality=sleep_quality,
                 physical_activity=physical_activity, smoker=smoker,
-                alcoholic=alcoholic, medication=medication
+                alcoholic=alcoholic, medication=medication,
+                blood_report=blood_report
             )
             # Store serializable dict for UI display later
             st.session_state.patient_data = st.session_state.patient_profile.dict()
@@ -259,8 +324,10 @@ def render_report():
     col1, col2 = st.columns(2)
     with col1:
         st.subheader("Patient Profile")
+        skip_keys = {"blood_report"}
         for k, v in st.session_state.patient_data.items():
-            st.write(f"**{k.replace('_', ' ').title()}:** {v}")
+            if k not in skip_keys:
+                st.write(f"**{k.replace('_', ' ').title()}:** {v}")
             
     with col2:
         st.subheader("Vitals Summary")
@@ -304,8 +371,52 @@ def render_report():
         """, unsafe_allow_html=True)
 
     st.write("---")
-    
+
+    # --- Blood Report Table ---
+    br = st.session_state.patient_data.get("blood_report")
+    if br:
+        st.subheader("🩸 Blood Report Analysis")
+
+        def flag(val, low, high):
+            if val < low:
+                return "🔵 Low"
+            elif val > high:
+                return "🔴 High"
+            return "🟢 Normal"
+
+        import pandas as pd
+        blood_rows = [
+            # Liver
+            ("Bilirubin Total",       br["bilirubin_total"],       "mg/dL",     0.2,  1.2),
+            ("Bilirubin Direct",      br["bilirubin_direct"],      "mg/dL",     0.0,  0.3),
+            ("SGOT / AST",            br["sgot"],                  "U/L",       10,   40),
+            ("SGPT / ALT",            br["sgpt"],                  "U/L",       7,    56),
+            ("Alkaline Phosphatase",  br["alkaline_phosphatase"],  "U/L",       44,   147),
+            ("Creatinine",            br["creatinine"],            "mg/dL",     0.6,  1.2),
+            # Vitamins & Minerals
+            ("Vitamin B12",           br["vitamin_b12"],           "pg/mL",     200,  900),
+            ("Vitamin D",             br["vitamin_d"],             "ng/mL",     20,   50),
+            ("Iron",                  br["iron"],                  "μg/dL",     60,   170),
+            ("Calcium (Ca)",          br["calcium"],               "mg/dL",     8.5,  10.5),
+            # CBC
+            ("Hemoglobin",            br["hemoglobin"],            "g/dL",      12,   17.5),
+            ("WBC",                   br["wbc"],                   "x10³/μL",   4.5,  11.0),
+            ("Platelets",             br["platelets"],             "x10³/μL",   150,  400),
+            # Thyroid
+            ("TSH",                   br["tsh"],                   "μIU/mL",    0.4,  4.0),
+        ]
+
+        df = pd.DataFrame(
+            [(name, f"{val} {unit}", f"{low} – {high} {unit}", flag(val, low, high))
+             for name, val, unit, low, high in blood_rows],
+            columns=["Test", "Your Value", "Normal Range", "Status"]
+        )
+        st.dataframe(df, use_container_width=True, hide_index=True)
+
+        st.write("---")
+
     c1, c2 = st.columns(2)
+
     with c1:
         # Generate PDF on the fly if needed
         if not st.session_state.report_path:

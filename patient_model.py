@@ -1,5 +1,26 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from typing import Optional
+
+class BloodReport(BaseModel):
+    # Liver Function Tests
+    bilirubin_total: float       # mg/dL  (normal: 0.2–1.2)
+    bilirubin_direct: float      # mg/dL  (normal: 0.0–0.3)
+    sgot: float                  # U/L    (normal: 10–40)
+    sgpt: float                  # U/L    (normal: 7–56)
+    alkaline_phosphatase: float  # U/L    (normal: 44–147)
+    # Kidney Function
+    creatinine: float            # mg/dL  (normal: 0.6–1.2)
+    # Vitamins & Minerals
+    vitamin_b12: float           # pg/mL  (normal: 200–900)
+    vitamin_d: float             # ng/mL  (normal: 20–50)
+    iron: float                  # μg/dL  (normal: 60–170)
+    calcium: float               # mg/dL  (normal: 8.5–10.5)
+    # CBC
+    hemoglobin: float            # g/dL   (normal: M 13.5–17.5, F 12–15.5)
+    wbc: float                   # x10³/μL (normal: 4.5–11.0)
+    platelets: float             # x10³/μL (normal: 150–400)
+    # Thyroid
+    tsh: float                   # μIU/mL (normal: 0.4–4.0)
 
 class PatientProfile(BaseModel):
     age: int
@@ -14,6 +35,7 @@ class PatientProfile(BaseModel):
     smoker: bool
     alcoholic: bool
     medication: bool
+    blood_report: Optional[BloodReport] = None
 
     @property
     def bmi(self) -> float:
@@ -62,10 +84,14 @@ class RiskAssessment:
             assessment["fatigue_index"] = "Moderate Risk"
             
         # Lifestyle multipliers
-        if patient.smoker: risk_points += 1
-        if patient.alcoholic: risk_points += 1
-        if patient.bmi > 30: risk_points += 1
-        if patient.age > 50: risk_points += 1
+        if patient.smoker:
+            risk_points += 1
+        if patient.alcoholic:
+            risk_points += 1
+        if patient.bmi > 30:
+            risk_points += 1
+        if patient.age > 50:
+            risk_points += 1
 
         # Final Score
         if risk_points >= 4:
