@@ -1,0 +1,17 @@
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Output Directories
+output/
+*.pdf
+
+# Virtual Environments
+venv/
+.venv/
+env/
+.env
+
+# Streamlit
+.streamlit/

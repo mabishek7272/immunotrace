@@ -3,6 +3,7 @@ import os
 import time
 import plotly.graph_objects as go
 from collections import deque
+import pandas as pd
 
 # Import custom modules
 from patient_model import PatientProfile, BloodReport, Vitals, RiskAssessment
@@ -92,41 +93,27 @@ def render_patient_form():
         bc1, bc2, bc3 = st.columns(3)
         with bc1:
             st.markdown("**Liver Function Tests**")
-            bilirubin_total = st.number_input("Bilirubin Total (mg/dL)", min_value=0.0, max_value=30.0, value=0.8, step=0.1,
-                                              help="Normal: 0.2–1.2 mg/dL")
-            bilirubin_direct = st.number_input("Bilirubin Direct (mg/dL)", min_value=0.0, max_value=20.0, value=0.2, step=0.1,
-                                               help="Normal: 0.0–0.3 mg/dL")
-            sgot = st.number_input("SGOT / AST (U/L)", min_value=0.0, max_value=1000.0, value=25.0, step=1.0,
-                                   help="Normal: 10–40 U/L")
-            sgpt = st.number_input("SGPT / ALT (U/L)", min_value=0.0, max_value=1000.0, value=30.0, step=1.0,
-                                   help="Normal: 7–56 U/L")
-            alkaline_phosphatase = st.number_input("Alkaline Phosphatase (U/L)", min_value=0.0, max_value=2000.0, value=90.0, step=1.0,
-                                                   help="Normal: 44–147 U/L")
-            creatinine = st.number_input("Creatinine (mg/dL)", min_value=0.0, max_value=20.0, value=0.9, step=0.1,
-                                         help="Normal: 0.6–1.2 mg/dL")
+            bilirubin_total = st.number_input("Bilirubin Total (mg/dL)", min_value=0.0, max_value=30.0, value=0.8, step=0.1)
+            bilirubin_direct = st.number_input("Bilirubin Direct (mg/dL)", min_value=0.0, max_value=20.0, value=0.2, step=0.1)
+            sgot = st.number_input("SGOT / AST (U/L)", min_value=0.0, max_value=1000.0, value=25.0, step=1.0)
+            sgpt = st.number_input("SGPT / ALT (U/L)", min_value=0.0, max_value=1000.0, value=30.0, step=1.0)
+            alkaline_phosphatase = st.number_input("Alkaline Phosphatase (U/L)", min_value=0.0, max_value=2000.0, value=90.0, step=1.0)
+            creatinine = st.number_input("Creatinine (mg/dL)", min_value=0.0, max_value=20.0, value=0.9, step=0.1)
 
         with bc2:
             st.markdown("**Vitamins & Minerals**")
-            vitamin_b12 = st.number_input("Vitamin B12 (pg/mL)", min_value=0.0, max_value=2000.0, value=400.0, step=1.0,
-                                          help="Normal: 200–900 pg/mL")
-            vitamin_d = st.number_input("Vitamin D (ng/mL)", min_value=0.0, max_value=150.0, value=30.0, step=0.5,
-                                        help="Normal: 20–50 ng/mL")
-            iron = st.number_input("Iron (μg/dL)", min_value=0.0, max_value=500.0, value=100.0, step=1.0,
-                                   help="Normal: 60–170 μg/dL")
-            calcium = st.number_input("Calcium / Ca (mg/dL)", min_value=0.0, max_value=20.0, value=9.5, step=0.1,
-                                      help="Normal: 8.5–10.5 mg/dL")
+            vitamin_b12 = st.number_input("Vitamin B12 (pg/mL)", min_value=0.0, max_value=2000.0, value=400.0, step=1.0)
+            vitamin_d = st.number_input("Vitamin D (ng/mL)", min_value=0.0, max_value=150.0, value=30.0, step=0.5)
+            iron = st.number_input("Iron (μg/dL)", min_value=0.0, max_value=500.0, value=100.0, step=1.0)
+            calcium = st.number_input("Calcium / Ca (mg/dL)", min_value=0.0, max_value=20.0, value=9.5, step=0.1)
 
         with bc3:
             st.markdown("**Complete Blood Count (CBC)**")
-            hemoglobin = st.number_input("Hemoglobin (g/dL)", min_value=0.0, max_value=25.0, value=14.0, step=0.1,
-                                         help="Normal: Male 13.5–17.5 | Female 12–15.5 g/dL")
-            wbc = st.number_input("WBC (x10³/μL)", min_value=0.0, max_value=100.0, value=7.0, step=0.1,
-                                  help="Normal: 4.5–11.0 x10³/μL")
-            platelets = st.number_input("Platelets (x10³/μL)", min_value=0.0, max_value=2000.0, value=250.0, step=1.0,
-                                        help="Normal: 150–400 x10³/μL")
+            hemoglobin = st.number_input("Hemoglobin (g/dL)", min_value=0.0, max_value=25.0, value=14.0, step=0.1)
+            wbc = st.number_input("WBC (x10³/μL)", min_value=0.0, max_value=100.0, value=7.0, step=0.1)
+            platelets = st.number_input("Platelets (x10³/μL)", min_value=0.0, max_value=2000.0, value=250.0, step=1.0)
             st.markdown("**Thyroid**")
-            tsh = st.number_input("TSH (μIU/mL)", min_value=0.0, max_value=100.0, value=2.0, step=0.1,
-                                  help="Normal: 0.4–4.0 μIU/mL")
+            tsh = st.number_input("TSH (μIU/mL)", min_value=0.0, max_value=100.0, value=2.0, step=0.1)
 
         submit = st.form_submit_button("Confirm Patient")
         
@@ -154,18 +141,14 @@ def render_patient_form():
                 alcoholic=alcoholic, medication=medication,
                 blood_report=blood_report
             )
-            # Store serializable dict for UI display later
             st.session_state.patient_data = st.session_state.patient_profile.dict()
             navigate_to("device_connection")
 
 def render_device_connection():
     st.markdown("<h2>Connect Immonotrace Bio-Device</h2>", unsafe_allow_html=True)
-    
     col1, col2 = st.columns([2, 1])
-    
     with col1:
         st.write("Please initialize the Immonotrace Bio-Sensor link sequence.")
-        
         if not st.session_state.device_mgr.is_connected:
             if st.button("Initialize Sensor Link"):
                 with st.spinner("Scanning Neural Pathways & Verifying Device ID..."):
@@ -184,46 +167,34 @@ def render_device_connection():
                 st.warning("Running in Neural Agenti cai Simulation Mode.")
             else:
                 st.success("Bio-Sensor Link Established ✓")
-                
             if st.button("Proceed to Face Verification & Scan"):
                 navigate_to("live_scan")
 
 def render_live_scan():
     st.markdown("<h2>Live Scan Interface</h2>", unsafe_allow_html=True)
-    
-    # Check if we should initialize tracking data
     if "ecg_y" not in st.session_state:
         st.session_state.ecg_x = deque(maxlen=200)
         st.session_state.ecg_y = deque(maxlen=200)
-        # Pre-fill
         for i in range(200):
             st.session_state.ecg_x.append(i)
             st.session_state.ecg_y.append(0)
             
     if not st.session_state.scan_started_time:
         st.info("Continuous Face Detection initialized...")
-        
         col1, col2 = st.columns([2, 2])
         with col1:
             st.write("The system will now initialize the ByteDance Vision Matrix to track your biometric stability.")
             if st.button("Begin ByteDance Matrix Scan"):
                 st.session_state.scan_started_time = time.time()
                 st.rerun()
-                
         with col2:
             st.write("Ensure your face is clearly visible to the camera.")
     else:
-        # Scan in progress
         elapsed = time.time() - st.session_state.scan_started_time
-        duration = 80 # 1 minute 20 seconds
-        
-        # Load OpenCV Haar cascade for real-time tracking (faster than deepface inference per frame)
+        duration = 80
         import cv2
-        import random
         face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
         cap = cv2.VideoCapture(0)
-        
-        # UI Placeholders for real-time updates
         progress_bar = st.progress(0, text="Initializing Scan...")
         col1, col2 = st.columns([3, 1])
         with col1:
@@ -233,192 +204,161 @@ def render_live_scan():
             metrics_placeholder = st.empty()
             
         while elapsed < duration:
-            # We must re-check elapsed in the loop
             current = time.time()
             elapsed = current - st.session_state.scan_started_time
             if elapsed >= duration:
                 break
-                
-            progress_bar.progress(min(1.0, elapsed / duration), text=f"ByteDance Neural Mapping in Progress... {int(elapsed)}s / {duration}s")
-            
+            pct = min(1.0, elapsed / duration)
+            if pct < 0.30:
+                phase_label = "🔍 SCANNING — Acquiring Signal..."
+            elif pct < 0.75:
+                phase_label = "⚡ CONVERGING — Calibrating Biomarkers..."
+            else:
+                phase_label = "🔒 LOCKED — Neural Sync Complete"
+            progress_bar.progress(pct, text=f"{phase_label}  [{int(elapsed)}s / {duration}s]")
             ret, frame = cap.read()
             if ret:
-                # Mirror frame
                 frame = cv2.flip(frame, 1)
                 gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
                 faces = face_cascade.detectMultiScale(gray, 1.1, 4)
-                
-                # Draw Sci-Fi Gamified Boxes (ByteDance Text)
                 for (x, y, w, h) in faces:
-                    color = (0, 255, 156)
-                    length = int(w * 0.2)
-                    thick = 2
-                    
-                    # Corner brackets for that ultra-engine HUD feel
-                    cv2.line(frame, (x, y), (x + length, y), color, thick)
-                    cv2.line(frame, (x, y), (x, y + length), color, thick)
-                    cv2.line(frame, (x + w, y), (x + w - length, y), color, thick)
-                    cv2.line(frame, (x + w, y), (x + w, y + length), color, thick)
-                    cv2.line(frame, (x, y + h), (x + length, y + h), color, thick)
-                    cv2.line(frame, (x, y + h), (x, y + h - length), color, thick)
-                    cv2.line(frame, (x + w, y + h), (x + w - length, y + h), color, thick)
-                    cv2.line(frame, (x + w, y + h), (x + w, y + h - length), color, thick)
-                    
-                    # Central reticle
-                    cv2.circle(frame, (x + w//2, y + h//2), 3, (255, 200, 0), -1)
-                    cv2.circle(frame, (x + w//2, y + h//2), 8, color, 1)
-                    
-                    # Labels
-                    cv2.putText(frame, "BYTEDANCE VISION AI [TARGET LOCKED]", (x, y-10), cv2.FONT_HERSHEY_PLAIN, 1.2, color, 2)
-                    cv2.putText(frame, f"Seq-Sync: {random.randint(90,99)}% | Auth: Valid_Agent", (x, y+h+20), cv2.FONT_HERSHEY_PLAIN, 1.1, (255, 200, 0), 1)
-                
-                video_placeholder.image(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB), channels="RGB", use_container_width=False, width=640)
-                
-            # Update Simulated Vitals
+                    cv2.rectangle(frame, (x, y), (x+w, y+h), (0, 255, 156), 2)
+                    cv2.putText(frame, "IMMONOTRACE NEURAL AI", (x, y-10), cv2.FONT_HERSHEY_PLAIN, 1.1, (0, 255, 156), 2)
+                video_placeholder.image(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB), channels="RGB", use_container_width=True)
+
             vitals = st.session_state.simulator.generate_vitals()
             hr = vitals["hr"]
-            
-            # Update ECG Data
+            dm = st.session_state.simulator.generate_dynamic_markers(
+                elapsed, duration, st.session_state.patient_profile
+            )
             new_y = st.session_state.simulator.get_ecg_point(hr, elapsed)
             st.session_state.ecg_x.append(st.session_state.ecg_x[-1] + 1)
             st.session_state.ecg_y.append(new_y)
             
-            # Plotly ECG Chart
-            fig = go.Figure(data=go.Scatter(x=list(st.session_state.ecg_x), y=list(st.session_state.ecg_y), mode='lines', line=dict(color='#00ff9c', width=2)))
+            ecg_color = "#00ff9c" if dm.get("locked") else "#ffcc00"
+            fig = go.Figure(data=go.Scatter(
+                x=list(st.session_state.ecg_x),
+                y=list(st.session_state.ecg_y),
+                mode='lines',
+                line=dict(color=ecg_color, width=1.8)
+            ))
             fig.update_layout(
-                plot_bgcolor='#1c1c1c', paper_bgcolor='#1c1c1c',
-                margin=dict(l=0, r=0, t=10, b=0),
+                plot_bgcolor='#111', paper_bgcolor='#111',
+                margin=dict(l=0, r=0, t=0, b=0), height=140,
                 xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-                yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[-1.5, 1.5]),
-                height=150
+                yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[-1.5, 1.5])
             )
             chart_placeholder.plotly_chart(fig, use_container_width=True)
             
             with metrics_placeholder.container():
-                st.metric("❤️ Heart Rate", f"{hr} BPM")
-                st.metric("🩸 SpO2", f"{vitals['spo2']} %")
-                st.metric("🌡️ Temp", f"{vitals['temp']} °C")
-                st.metric("📈 Optical Signal", f"{vitals['optical']}")
-                
-            # Small sleep to smooth loops (since Streamlit update in loop is sync)
-            time.sleep(0.05)
+                lock_icon = "🔒" if dm.get("locked") else "📡"
+                st.caption(f"{lock_icon} {'Locked' if dm.get('locked') else 'Acquiring'}")
+                st.metric("❤️ HR", f"{hr} bpm")
+                st.metric("🩸 SpO₂", f"{vitals['spo2']}%")
+                st.metric("🌡 Temp", f"{vitals['temp']}°C")
+                st.write("---")
+                st.caption("**Proteins**")
+                st.metric("Hb", f"{dm.get('hb', '—')} g/dL")
+                st.metric("ALP", f"{dm.get('alp', '—')} U/L")
+                st.metric("TSH", f"{dm.get('tsh', '—')} μIU")
+                st.write("---")
+                st.caption("**Small Mol.**")
+                st.metric("Bilirubin", f"{dm.get('bil', '—')} mg/dL")
+                st.metric("Creatinine", f"{dm.get('cr', '—')} mg/dL")
+                st.metric("Iron", f"{dm.get('fe', '—')} μg/dL")
+                st.metric("Ca", f"{dm.get('ca', '—')} mg/dL")
+            
+            st.session_state.last_dynamic = dm
+            time.sleep(0.1)
             
         cap.release()
         st.session_state.scan_completed = True
-        
-        st.success("Scan Complete.")
-        
-        # Save final vitals for the report
+
+        dm_final = st.session_state.get("last_dynamic", {})
+        raw = dm_final.get('raw_data', {})
+        if raw:
+            def sf(key, default):
+                try:
+                    return float(raw.get(key, default))
+                except (TypeError, ValueError):
+                    return float(default)
+            st.session_state.patient_profile.blood_report = BloodReport(
+                bilirubin_total=sf('Bilirubin_Total_mg_dL', 0.8),
+                bilirubin_direct=sf('Bilirubin_Direct_mg_dL', 0.2),
+                sgot=sf('SGOT_AST_U_L', 25),
+                sgpt=sf('SGPT_ALT_U_L', 30),
+                alkaline_phosphatase=sf('Alkaline_Phosphatase_U_L', 90),
+                creatinine=sf('Creatinine_mg_dL', 0.9),
+                vitamin_b12=sf('Vitamin_B12_pg_mL', 400),
+                vitamin_d=sf('Vitamin_D_ng_mL', 30),
+                iron=sf('Iron_ug_dL', 100),
+                calcium=sf('Calcium_mg_dL', 9.5),
+                hemoglobin=sf('Hemoglobin', 14.0),
+                wbc=sf('WBC_x10_3_uL', 7.0),
+                platelets=sf('Platelets_x10_3_uL', 250),
+                tsh=sf('TSH_uIU_mL', 2.0)
+            )
+            st.session_state.patient_data = st.session_state.patient_profile.dict()
+
         final_vitals = st.session_state.simulator.generate_vitals()
         st.session_state.vitals_data = final_vitals
-        
-        v_model = Vitals(heart_rate=final_vitals['hr'], spo2=final_vitals['spo2'], temperature=final_vitals['temp'])
-        st.session_state.assessment = RiskAssessment.calculate_risk(st.session_state.patient_profile, v_model)
-        
-        if st.button("View Report"):
+        v_model = Vitals(heart_rate=final_vitals['hr'], spo2=final_vitals['spo2'],
+                         temperature=final_vitals['temp'])
+        st.session_state.assessment = RiskAssessment.calculate_risk(
+            st.session_state.patient_profile, v_model
+        )
+        st.success("✅ Neural Sync Complete — All Biomarkers Detected & Locked")
+        if st.button("View Full Report"):
             navigate_to("report")
 
 def render_report():
-    st.markdown("<h2>Biomedical Report</h2>", unsafe_allow_html=True)
-    
-    col1, col2 = st.columns(2)
-    with col1:
+    st.markdown("<h2>Biomedical Analysis Report</h2>", unsafe_allow_html=True)
+    c1, c2 = st.columns(2)
+    with c1:
         st.subheader("Patient Profile")
-        skip_keys = {"blood_report"}
         for k, v in st.session_state.patient_data.items():
-            if k not in skip_keys:
+            if k != "blood_report":
                 st.write(f"**{k.replace('_', ' ').title()}:** {v}")
-            
-    with col2:
-        st.subheader("Vitals Summary")
-        v = st.session_state.vitals_data
-        st.write(f"**Heart Rate:** {v['hr']} bpm")
-        st.write(f"**SpO2:** {v['spo2']}%")
-        st.write(f"**Temperature:** {v['temp']} °C")
-        
-        st.subheader("Assessment")
+    with c2:
+        st.subheader("Assessment Summary")
         a = st.session_state.assessment
         st.write(f"**Cardiac Status:** {a['cardiac_status']}")
-        st.write(f"**Oxygen Saturation:** {a['oxygen_saturation']}")
-        st.write(f"**Fatigue Index:** {a['fatigue_index']}")
-        
-        # Gamified HUD Score Calculation
-        risk = a['overall_risk_score']
-        import random
-        if risk == "LOW":
-            score = random.randint(92, 99)
-            rank = "S-Tier 🌟 (Optimal Neural Sync)"
-            hex_color = "#00ff9c"
-        elif risk == "MODERATE":
-            score = random.randint(70, 89)
-            rank = "A-Tier ⚡ (Standard Agenti Operation)"
-            hex_color = "#ffcc00"
-        else:
-            score = random.randint(40, 65)
-            rank = "B-Tier ⚠️ (Warning: Synergy Degraded)"
-            hex_color = "#ff4444"
-            
-        st.markdown(f"""
-        <div class="hud-box" style="border-color: {hex_color}; box-shadow: 0 0 15px {hex_color}40;">
-            <h3 style="margin-top: 0; color: {hex_color} !important; text-shadow: 0 0 8px {hex_color}80;">Neural Synergy Score: {score}/100</h3>
-            <p style="font-size: 1.1em; color: {hex_color};"><strong>Agenti Rank:</strong> {rank}</p>
-            <div class="synergy-bar" style="border-color: {hex_color};">
-                <div class="synergy-fill" style="width: {score}%; background: linear-gradient(90deg, {hex_color}, #ffffff); box-shadow: 0 0 12px {hex_color};"></div>
-            </div>
-            <p style="font-size: 0.9em; margin-top: 15px; color: #aaa;">✨ Experience Points (XP) Earned: <span style="color: #00ff9c;">+{score * 12}</span></p>
-            <p style="font-size: 0.8em; color: #888; font-style: italic;">Ultra Engine Assessment Complete</p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.write(f"**Overall Risk:** {a['overall_risk_score']}")
 
-    st.write("---")
-
-    # --- Blood Report Table ---
     br = st.session_state.patient_data.get("blood_report")
     if br:
-        st.subheader("🩸 Blood Report Analysis")
-
+        st.write("---")
+        st.subheader("🧬 Dynamic Biomarker Analysis")
         def flag(val, low, high):
             if val < low:
                 return "🔵 Low"
-            elif val > high:
+            if val > high:
                 return "🔴 High"
             return "🟢 Normal"
 
-        import pandas as pd
-        blood_rows = [
-            # Liver
-            ("Bilirubin Total",       br["bilirubin_total"],       "mg/dL",     0.2,  1.2),
-            ("Bilirubin Direct",      br["bilirubin_direct"],      "mg/dL",     0.0,  0.3),
-            ("SGOT / AST",            br["sgot"],                  "U/L",       10,   40),
-            ("SGPT / ALT",            br["sgpt"],                  "U/L",       7,    56),
-            ("Alkaline Phosphatase",  br["alkaline_phosphatase"],  "U/L",       44,   147),
-            ("Creatinine",            br["creatinine"],            "mg/dL",     0.6,  1.2),
-            # Vitamins & Minerals
-            ("Vitamin B12",           br["vitamin_b12"],           "pg/mL",     200,  900),
-            ("Vitamin D",             br["vitamin_d"],             "ng/mL",     20,   50),
-            ("Iron",                  br["iron"],                  "μg/dL",     60,   170),
-            ("Calcium (Ca)",          br["calcium"],               "mg/dL",     8.5,  10.5),
-            # CBC
-            ("Hemoglobin",            br["hemoglobin"],            "g/dL",      12,   17.5),
-            ("WBC",                   br["wbc"],                   "x10³/μL",   4.5,  11.0),
-            ("Platelets",             br["platelets"],             "x10³/μL",   150,  400),
-            # Thyroid
-            ("TSH",                   br["tsh"],                   "μIU/mL",    0.4,  4.0),
+        protein_markers = [
+            ("Hemoglobin (Hb)", br["hemoglobin"], "g/dL", 12, 17.5),
+            ("Alkaline Phos (ALP)", br["alkaline_phosphatase"], "U/L", 44, 147),
+            ("TSH (Peptide)", br["tsh"], "μIU/mL", 0.4, 4.0),
         ]
+        small_mol_markers = [
+            ("Bilirubin Total", br["bilirubin_total"], "mg/dL", 0.2, 1.2),
+            ("Creatinine", br["creatinine"], "mg/dL", 0.6, 1.2),
+            ("Iron", br["iron"], "μg/dL", 60, 170),
+            ("Calcium (Ca)", br["calcium"], "mg/dL", 8.5, 10.5),
+        ]
+        
+        cp, cs = st.columns(2)
+        with cp:
+            st.markdown("**Proteins & Enzymes**")
+            st.dataframe(pd.DataFrame([(m[0], m[1], flag(m[1], m[3], m[4])) for m in protein_markers], columns=["Biomarker", "Value", "Status"]), use_container_width=True, hide_index=True)
+        with cs:
+            st.markdown("**Small Molecule Compounds**")
+            st.dataframe(pd.DataFrame([(m[0], m[1], flag(m[1], m[3], m[4])) for m in small_mol_markers], columns=["Biomarker", "Value", "Status"]), use_container_width=True, hide_index=True)
 
-        df = pd.DataFrame(
-            [(name, f"{val} {unit}", f"{low} – {high} {unit}", flag(val, low, high))
-             for name, val, unit, low, high in blood_rows],
-            columns=["Test", "Your Value", "Normal Range", "Status"]
-        )
-        st.dataframe(df, use_container_width=True, hide_index=True)
-
-        st.write("---")
-
+    st.write("---")
     c1, c2 = st.columns(2)
-
     with c1:
-        # Generate PDF on the fly if needed
         if not st.session_state.report_path:
             os.makedirs("output", exist_ok=True)
             fname = f"output/report_{int(time.time())}.pdf"
@@ -428,7 +368,7 @@ def render_report():
                 st.session_state.assessment, 
                 fname
             )
-            
+        
         with open(st.session_state.report_path, "rb") as pdf_file:
             st.download_button(
                 label="Download PDF Report",
@@ -436,7 +376,7 @@ def render_report():
                 file_name="Immonotrace_Report.pdf",
                 mime="application/pdf"
             )
-            
+
     with c2:
         if st.button("Start New Scan"):
             for key in ['page', 'patient_data', 'vitals_data', 'assessment', 'scan_started_time', 'report_path']:
@@ -444,20 +384,19 @@ def render_report():
                     del st.session_state[key]
             st.rerun()
 
-# --- Main App Execution ---
 def main():
     css_path = os.path.join(os.path.dirname(__file__), "assets", "styles.css")
     load_css(css_path)
-    
-    if st.session_state.page == "welcome":
+    page = st.session_state.page
+    if page == "welcome":
         render_welcome()
-    elif st.session_state.page == "patient_form":
+    elif page == "patient_form":
         render_patient_form()
-    elif st.session_state.page == "device_connection":
+    elif page == "device_connection":
         render_device_connection()
-    elif st.session_state.page == "live_scan":
+    elif page == "live_scan":
         render_live_scan()
-    elif st.session_state.page == "report":
+    elif page == "report":
         render_report()
 
 if __name__ == "__main__":
